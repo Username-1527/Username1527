@@ -193,6 +193,54 @@
     });
   };
 
+  const initNavHighlight = () => {
+    const navLinks = Array.from(document.querySelectorAll('.main-nav .nav-link'));
+
+    if (navLinks.length === 0) {
+      return;
+    }
+
+    const setActiveLink = (sectionId) => {
+      navLinks.forEach((link) => {
+        const isActive = link.getAttribute('href') === `#${sectionId}`;
+        link.classList.toggle('active', isActive);
+
+        if (isActive) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const sectionIdFromHash = (hash) => {
+      const sectionId = (hash || '').replace(/^#/, '');
+      return document.getElementById(sectionId) ? sectionId : null;
+    };
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const sectionId = sectionIdFromHash(link.getAttribute('href'));
+        if (sectionId) {
+          setActiveLink(sectionId);
+        }
+      });
+    });
+
+    window.addEventListener('hashchange', () => {
+      const sectionId = sectionIdFromHash(window.location.hash);
+      if (sectionId) {
+        setActiveLink(sectionId);
+      }
+    });
+
+    const initialSection = sectionIdFromHash(window.location.hash);
+    if (initialSection) {
+      setActiveLink(initialSection);
+    }
+  };
+
   initThemeToggle();
   initModModal();
+  initNavHighlight();
 })();
