@@ -1,0 +1,198 @@
+(() => {
+  const initThemeToggle = () => {
+    const STORAGE_KEY = 'theme';
+    const DARK_THEME = 'dark';
+    const LIGHT_THEME = 'light';
+
+    const root = document.documentElement;
+    const toggleButton = document.getElementById('theme-toggle');
+
+    if (!toggleButton) {
+      return;
+    }
+
+    const getStoredTheme = () => {
+      try {
+        return localStorage.getItem(STORAGE_KEY);
+      } catch (error) {
+        return null;
+      }
+    };
+
+    const saveTheme = (theme) => {
+      try {
+        localStorage.setItem(STORAGE_KEY, theme);
+      } catch (error) {
+        // Ignore storage errors when localStorage is unavailable.
+      }
+    };
+
+    const applyTheme = (theme) => {
+      const isDark = theme === DARK_THEME;
+
+      if (isDark) {
+        root.setAttribute('data-theme', DARK_THEME);
+      } else {
+        root.removeAttribute('data-theme');
+      }
+
+      const label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+      toggleButton.setAttribute('aria-pressed', String(isDark));
+      toggleButton.setAttribute('aria-label', label);
+      toggleButton.setAttribute('title', label);
+    };
+
+    const initialTheme =
+      getStoredTheme() === DARK_THEME ? DARK_THEME : LIGHT_THEME;
+    applyTheme(initialTheme);
+
+    toggleButton.addEventListener('click', () => {
+      const isCurrentlyDark = root.getAttribute('data-theme') === DARK_THEME;
+      const nextTheme = isCurrentlyDark ? LIGHT_THEME : DARK_THEME;
+      applyTheme(nextTheme);
+      saveTheme(nextTheme);
+    });
+  };
+
+  const initModModal = () => {
+    const modal = document.getElementById('mod-modal');
+    const modalImage = document.getElementById('mod-modal-image');
+    const modalTitle = document.getElementById('mod-modal-title');
+    const modalDescription = document.getElementById('mod-modal-description');
+    const closeButton = modal ? modal.querySelector('.mod-modal-close') : null;
+    const modsGrid = document.querySelector('.mods-grid');
+
+    if (
+      !modal ||
+      !modalImage ||
+      !modalTitle ||
+      !modalDescription ||
+      !closeButton ||
+      !modsGrid
+    ) {
+      return;
+    }
+
+    let lastFocusedElement = null;
+
+    const enhanceCards = () => {
+      modsGrid.querySelectorAll('.mod-card').forEach((card) => {
+        if (!card.hasAttribute('tabindex')) {
+          card.setAttribute('tabindex', '0');
+        }
+        if (!card.hasAttribute('role')) {
+          card.setAttribute('role', 'button');
+        }
+        if (!card.hasAttribute('aria-haspopup')) {
+          card.setAttribute('aria-haspopup', 'dialog');
+        }
+      });
+    };
+
+    const openModalForCard = (card) => {
+      const cardImage = card.querySelector('.mod-card-image');
+      const cardTitle = card.querySelector('.mod-card-title');
+      const cardDescription = card.querySelector('.mod-card-description');
+
+      if (cardImage) {
+        modalImage.src = cardImage.getAttribute('src') || '';
+        modalImage.alt = cardImage.getAttribute('alt') || '';
+      } else {
+        modalImage.removeAttribute('src');
+        modalImage.alt = '';
+      }
+
+      modalTitle.textContent = cardTitle ? cardTitle.textContent.trim() : '';
+      modalDescription.textContent = cardDescription
+        ? cardDescription.textContent.trim()
+        : '';
+
+      lastFocusedElement = document.activeElement;
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('modal-open');
+      closeButton.focus();
+    };
+
+    const closeModal = () => {
+      if (!modal.classList.contains('is-open')) {
+        return;
+      }
+
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('modal-open');
+
+      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+        lastFocusedElement.focus();
+      }
+      lastFocusedElement = null;
+    };
+
+    const getFocusableElements = () =>
+      Array.from(
+        modal.querySelectorAll(
+          'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+        )
+      );
+
+    enhanceCards();
+
+    modsGrid.addEventListener('click', (event) => {
+      const card = event.target.closest('.mod-card');
+      if (card) {
+        openModalForCard(card);
+      }
+    });
+
+    modsGrid.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' && event.key !== ' ') {
+        return;
+      }
+
+      const card = event.target.closest('.mod-card');
+      if (card) {
+        event.preventDefault();
+        openModalForCard(card);
+      }
+    });
+
+    modal.addEventListener('click', (event) => {
+      if (event.target.closest('[data-close-modal]')) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!modal.classList.contains('is-open')) {
+        return;
+      }
+
+      if (event.key === 'Escape') {
+        closeModal();
+        return;
+      }
+
+      if (event.key === 'Tab') {
+        const focusable = getFocusableElements();
+        if (focusable.length === 0) {
+          return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  };
+
+  initThemeToggle();
+  initModModal();
+})();

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Username1527</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+<header class="site-header">
+    <!-- Logo Image and Site Title -->
+    <a href="#" class="brand">
+      <img src="logo.svg" alt="Brand Logo" class="brand-logo">
+      <span class="brand-title">Username1527</span>
+    </a>
+
+    <!-- Navigation Menu & Controls -->
+    <div class="header-actions">
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#mods" class="nav-link">Mods</a></li>
+        </ul>
+      </nav>
+
+      <!-- Dark Mode Toggle -->
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+        title="Toggle dark mode"
+      >
+        <svg
+          class="theme-toggle-icon"
+          viewBox="0 0 24 24"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <g stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+            <g fill="currentColor" fill-rule="nonzero">
+              <path d="M12,22 C17.5228475,22 22,17.5228475 22,12 C22,6.4771525 17.5228475,2 12,2 C6.4771525,2 2,6.4771525 2,12 C2,17.5228475 6.4771525,22 12,22 Z M12,20.5 L12,3.5 C16.6944204,3.5 20.5,7.30557963 20.5,12 C20.5,16.6944204 16.6944204,20.5 12,20.5 Z" />
+            </g>
+          </g>
+        </svg>
+      </button>
+    </div>
+</header>
+
+<main class="site-main">
+  <!-- Home Introductory Section (Placeholder text - replace later) -->
+  <section id="home" class="home-intro" aria-labelledby="intro-heading">
+    <h1 id="intro-heading" class="intro-title">Hi, I'm Username1527!</h1>
+    <p class="intro-text">
+      I mostly make mods for the game Spacebox by PasterLak.<br>
+      <a href="#mods"><button>Check my mods out here!</button></a>
+    </p>
+  </section>
+
+  <!-- Mods Section -->
+  <section id="mods" class="mods-section" aria-labelledby="mods-heading">
+    <h2 id="mods-heading" class="section-title">Mods</h2>
+    <div class="mods-grid">
+      <article class="mod-card">
+        <img
+          src="mod-thumbnails/obscurium.png"
+          alt="More Obscurium"
+          class="mod-card-image"
+        >
+        <div class="mod-card-body">
+          <h3 class="mod-card-title">More Obscurium</h3>
+          <p class="mod-card-description">
+            Adds more Obscurium-related items to the game
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-content">
+    <p class="footer-text">&copy; 2026 Username1527</p>
+    <nav class="footer-nav" aria-label="Footer Navigation">
+      <a href="#home" class="footer-link">Home</a>
+      <a href="#mods" class="footer-link">Mods</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- Expanded Mod View Modal -->
+<div
+  id="mod-modal"
+  class="mod-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="mod-modal-title"
+  aria-hidden="true"
+>
+  <div class="mod-modal-backdrop" data-close-modal></div>
+  <div class="mod-modal-dialog">
+    <button
+      type="button"
+      class="mod-modal-close"
+      aria-label="Close mod details"
+      data-close-modal
+    >
+      &times;
+    </button>
+    <div class="mod-modal-media">
+      <img
+        id="mod-modal-image"
+        src=""
+        alt=""
+        class="mod-modal-image"
+      >
+    </div>
+    <div class="mod-modal-content">
+      <h2 id="mod-modal-title" class="mod-modal-title"></h2>
+      <p id="mod-modal-description" class="mod-modal-description"></p>
+      <div class="mod-modal-actions">
+        <!-- Cosmetic Download button (functionality to be added later) -->
+        <button type="button" class="mod-modal-download">Download</button>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+
