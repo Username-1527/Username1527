@@ -43,7 +43,7 @@
     };
 
     const initialTheme =
-      getStoredTheme() === DARK_THEME ? DARK_THEME : LIGHT_THEME;
+      getStoredTheme() === LIGHT_THEME ? LIGHT_THEME : DARK_THEME;
     applyTheme(initialTheme);
 
     toggleButton.addEventListener('click', () => {

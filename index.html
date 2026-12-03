@@ -8,7 +8,7 @@
   <script>
     (function () {
       try {
-        if (localStorage.getItem('theme') === 'dark') {
+        if (localStorage.getItem('theme') !== 'light') {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
       } catch (e) {}
@@ -31,6 +31,7 @@
         <ul class="nav-list">
           <li><a href="#home" class="nav-link active" aria-current="page">Home</a></li>
           <li><a href="#mods" class="nav-link">Mods</a></li>
+          <li><a href="#news" class="nav-link">News</a></li>
         </ul>
       </nav>
 
@@ -88,6 +89,22 @@
       </article>
     </div>
   </section>
+
+  <!-- News Section -->
+  <section id="news" class="news-section" aria-labelledby="news-heading">
+    <h2 id="news-heading" class="section-title">News</h2>
+    <div class="news-list">
+      <article class="news-post">
+        <div class="news-post-body">
+          <time class="news-post-date" datetime="2026-12-03">December 3, 2026</time>
+          <h3 class="news-post-title">Coming Soon</h3>
+          <p class="news-post-description">
+            Stay tuned for more mods and updates in the near future.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -96,6 +113,7 @@
     <nav class="footer-nav" aria-label="Footer Navigation">
       <a href="#home" class="footer-link">Home</a>
       <a href="#mods" class="footer-link">Mods</a>
+      <a href="#news" class="footer-link">News</a>
     </nav>
   </div>
 </footer>
