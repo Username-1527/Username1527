@@ -400,6 +400,39 @@ button:not(.theme-toggle):not(.mod-modal-close).btn-secondary:hover,
   transition: var(--theme-transition);
 }
 
+/* Downloads Counter */
+.mod-download-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mod-downloads-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  background-color: var(--bg-nav-hover);
+  border: 1px solid var(--border-header);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  line-height: 1.25;
+  transition: var(--theme-transition);
+}
+
+.mod-downloads-counter .mod-downloads-icon {
+  width: 16px;
+  height: 16px;
+  fill: var(--text-secondary);
+  transition: var(--theme-transition);
+}
+
+.mod-downloads-count {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Expanded Mod Modal */
 .mod-modal {
   position: fixed;

@@ -1,4 +1,51 @@
 (() => {
+  // Supabase configuration (SpaceboxMods project)
+  const SUPABASE_URL = 'https://itczeydsawcoilmuocua.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_BZ83Oh_sM1waP2MxlCxAbg_kJBvOiw8';
+
+async function fetchDownloadCount(modId) {
+    try {
+      const response = await fetch(
+        `${SUPABASE_URL}/rest/v1/mod_downloads?select=download_count&mod_id=eq.${encodeURIComponent(modId)}`,
+        {
+          headers: {
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`, // Required for table reads under RLS
+          },
+        }
+      );
+      if (!response.ok) return 0;
+      const data = await response.json();
+      return data.length > 0 ? data[0].download_count : 0;
+    } catch (error) {
+      console.error('Failed to fetch download count:', error);
+      return 0;
+    }
+  }
+
+  async function incrementDownloadCount(modId) {
+    try {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/increment_download`, {
+        method: 'POST',
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ target_mod_id: modId }),
+      });
+
+      if (!response.ok) {
+        console.error('Failed to increment download count');
+        return null;
+      }
+
+      return await fetchDownloadCount(modId);
+    } catch (error) {
+      console.error('Failed to increment download count:', error);
+      return null;
+    }
+  }
+
   const initThemeToggle = () => {
     const STORAGE_KEY = 'theme';
     const DARK_THEME = 'dark';
@@ -61,6 +108,7 @@
     const modalDescription = document.getElementById('mod-modal-description');
     const closeButton = modal ? modal.querySelector('.mod-modal-close') : null;
     const downloadButton = modal ? modal.querySelector('.mod-modal-download') : null;
+    const downloadsCountEl = modal ? modal.querySelector('#mod-downloads-count') : null;
     const modsGrid = document.querySelector('.mods-grid');
 
     if (
@@ -70,12 +118,14 @@
       !modalDescription ||
       !closeButton ||
       !downloadButton ||
+      !downloadsCountEl ||
       !modsGrid
     ) {
       return;
     }
 
     let lastFocusedElement = null;
+    let currentModId = null;
 
     const enhanceCards = () => {
       modsGrid.querySelectorAll('.mod-card').forEach((card) => {
@@ -117,6 +167,17 @@
       } else {
         downloadButton.setAttribute('disabled', '');
         downloadButton.textContent = 'Download (coming soon)';
+      }
+
+      const cardModId = card.getAttribute('data-mod-id');
+      currentModId = cardModId || null;
+      if (cardModId && downloadsCountEl) {
+        downloadsCountEl.textContent = '…';
+        fetchDownloadCount(cardModId).then((count) => {
+          downloadsCountEl.textContent = count;
+        });
+      } else {
+        downloadsCountEl.textContent = '0';
       }
 
       lastFocusedElement = document.activeElement;
@@ -175,7 +236,7 @@
       }
     });
 
-    downloadButton.addEventListener('click', (event) => {
+    downloadButton.addEventListener('click', async (event) => {
       event.preventDefault();
       const url = downloadButton.getAttribute('data-download-url');
       if (!url) {
@@ -189,6 +250,13 @@
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
+
+      if (currentModId && downloadsCountEl) {
+        const newCount = await incrementDownloadCount(currentModId);
+        if (newCount !== null) {
+          downloadsCountEl.textContent = newCount;
+        }
+      }
     });
 
     document.addEventListener('keydown', (event) => {
