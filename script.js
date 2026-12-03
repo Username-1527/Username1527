@@ -60,6 +60,7 @@
     const modalTitle = document.getElementById('mod-modal-title');
     const modalDescription = document.getElementById('mod-modal-description');
     const closeButton = modal ? modal.querySelector('.mod-modal-close') : null;
+    const downloadButton = modal ? modal.querySelector('.mod-modal-download') : null;
     const modsGrid = document.querySelector('.mods-grid');
 
     if (
@@ -68,6 +69,7 @@
       !modalTitle ||
       !modalDescription ||
       !closeButton ||
+      !downloadButton ||
       !modsGrid
     ) {
       return;
@@ -106,6 +108,16 @@
       modalDescription.textContent = cardDescription
         ? cardDescription.textContent.trim()
         : '';
+
+      const cardDownloadUrl = card.getAttribute('data-download-url') || '';
+      downloadButton.setAttribute('data-download-url', cardDownloadUrl);
+      if (cardDownloadUrl) {
+        downloadButton.removeAttribute('disabled');
+        downloadButton.textContent = 'Download';
+      } else {
+        downloadButton.setAttribute('disabled', '');
+        downloadButton.textContent = 'Download (coming soon)';
+      }
 
       lastFocusedElement = document.activeElement;
       modal.classList.add('is-open');
@@ -161,6 +173,22 @@
       if (event.target.closest('[data-close-modal]')) {
         closeModal();
       }
+    });
+
+    downloadButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      const url = downloadButton.getAttribute('data-download-url');
+      if (!url) {
+        return;
+      }
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     });
 
     document.addEventListener('keydown', (event) => {
